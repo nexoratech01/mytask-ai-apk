@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    background-color: #0b0814;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Atmospheric dark-violet canvas */
+.app-canvas {
+  background:
+    radial-gradient(ellipse 75% 40% at 50% -10%, rgba(124, 58, 237, 0.28), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 95% 25%, rgba(192, 132, 252, 0.10), transparent 65%),
+    #0b0814;
+}
+
+/* AI Voice Orb Petal Animations */
+@keyframes orb-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orb-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes orb-pulse-ring {
+  0%, 100% {
+    transform: scale(0.97);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.animate-orb-slow {
+  animation: orb-spin-slow 22s linear infinite;
+}
+
+.animate-orb-reverse {
+  animation: orb-spin-reverse 15s linear infinite;
+}
+
+.animate-orb-fast {
+  animation: orb-spin-slow 5s linear infinite;
+}
+
+.animate-orb-pulse {
+  animation: orb-pulse-ring 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orb-slow,
+  .animate-orb-reverse,
+  .animate-orb-fast,
+  .animate-orb-pulse {
+    animation: none;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(167, 139, 250, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 139, 250, 0.4);
+}

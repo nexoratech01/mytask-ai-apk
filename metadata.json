@@ -1,0 +1,6 @@
+{
+  "name": "MyTask AI",
+  "description": "Premium AI daily task tracker with Urdu/English voice scheduling, popup banner reminders, analytics dashboard, and exportable Google Apps Script + Google Sheets backup bundle.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
